@@ -14,4 +14,8 @@ provider "cloudflare" {
 resource "cloudflare_d1_database" "produtos" {
     account_id = var.cloudflare_account_id
     name = "produtos-db"
+
+    read_replication = {
+      mode = "disabled"
+    }
 }
